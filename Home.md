@@ -2,8 +2,6 @@
 
 Godot GDExtension binding for Nim-lang.
 
-For more detail, see [wiki](https://github.com/godot-nim/docs/wiki).
-
 ## Features
 
 - [x] Godot 4.3 full api
