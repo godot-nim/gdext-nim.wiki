@@ -37,5 +37,5 @@ gdextwiz upgrade
 * [godot-nim/gdextgen](https://github.com/godot-nim/gdextgen) latest
 
 [1]: https://github.com/godot-nim/demo
-[2]: https://github.com/godot-nim/docs/wiki
-[3]: https://github.com/godot-nim/docs/wiki/gdextwiz
+[2]: https://github.com/godot-nim/gdext-nim/wiki
+[3]: https://github.com/godot-nim/gdext-nim/wiki/gdextwiz
