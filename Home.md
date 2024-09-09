@@ -2,13 +2,16 @@
 
 Godot GDExtension binding for Nim-lang.
 
+For instance to use, see [demo][1].
+
 ## Features
 
 - [x] Godot 4.3 full api
 - [x] Hot reloading
 - [x] Available to define&export your Class/Function/Signal/Property
 - [x] Available to call engine functionalities from Nim
-- [x] GLSlang-like swizzle operator (e.g. vector3.xxxyyyzzz)
+- [x] GLSLang-like swizzle operator (e.g. vector3.xxxyyyzzz)
+- [x] Commandline-helper (see [wiki - gdextwiz][3])
 
 ## Install / Uninstall
 
@@ -32,4 +35,7 @@ gdextwiz upgrade
   It is possible to support 4.1..4.3 by manual installation (by changing gdextgen to the corresponding version content).
 * [godot-nim/gdextcore](https://github.com/godot-nim/gdextcore) latest
 * [godot-nim/gdextgen](https://github.com/godot-nim/gdextgen) latest
-* [godot-nim/gdextwiz](https://github.com/godot-nim/gdextwiz) latest
+
+[1]: https://github.com/godot-nim/demo
+[2]: https://github.com/godot-nim/docs/wiki
+[3]: https://github.com/godot-nim/docs/wiki/gdextwiz
