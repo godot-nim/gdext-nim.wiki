@@ -34,3 +34,7 @@ A command to compile a bootstrap.nim found by traversing upward from the current
 ## gdextwiz build-all
 
 A command to search a project.godot from current dir to '/' and compile all bootstrap.nim under it.
+
+## gdextwiz run
+
+After do build-all, exec godot.
