@@ -11,11 +11,11 @@ This file is the entry point for GDExtension. Specifies the classes to be regist
 
 ## gdextwiz install
 
-Shorthands for `nimble install https://github.com/godot-nim/gdext-nim`
+Shorthands for `nimble install https://github.com/godot-nim/gdextgen`
 
 ## gdextwiz uninstall
 
-Shorthands for `nimble uninstall -yi gdext gdextgen gdextcore gdextwiz`
+Shorthands for `nimble uninstall gdext gdextgen`
 
 ## gdextwiz upgrade
 
