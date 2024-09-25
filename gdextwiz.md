@@ -35,6 +35,14 @@ A command to compile a bootstrap.nim found by traversing upward from the current
 
 A command to search a project.godot from current dir to '/' and compile all bootstrap.nim under it.
 
+## gdextwiz editor
+
+A command to search a project.godot from current dir to '/' and exec `godot --editor`.
+
 ## gdextwiz run
 
-After do build-all, exec godot.
+After `build`, exec godot.
+
+## gdextwiz run-editor
+
+After `run`, launch `editor`
