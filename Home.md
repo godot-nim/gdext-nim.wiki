@@ -3,6 +3,7 @@
 Godot GDExtension binding for Nim-lang.
 
 For instance to use, see [demo][1].
+See [wiki][2] to get more detail.
 
 ## Features
 
@@ -18,25 +19,39 @@ For instance to use, see [demo][1].
 
   It works, but sometimes the editor crashes.
 
+### In preparation
+
+- [ ] Export enums
+- [ ] Assist to generate a .gdextension file
+- [ ] Export descriptions
+- [ ] Define/Export virtual methods
+- [ ] Develop engine plugins
+
 ## Install / Uninstall
 
-### Command line
+### install
 
 ```
-# install
-nimble install https://github.com/godot-nim/gdextgen
+nimble install https://github.com/godot-nim/gdextgen@#4.3
+```
 
-# uninstall
+### uninstall
+
+```
 gdextwiz uninstall
+```
 
-# upgrade
+### upgrade
+
+```
 gdextwiz upgrade
 ```
+
 ## OS supported
 
-* Linux
-* Macos
-* Windows
+- [x] Linux
+- [x] Macos
+- [x] Windows
 
 ## Dependencies
 
@@ -45,25 +60,12 @@ gdextwiz upgrade
   Use Nim installed via Homebrew, not choosenim.
   Due to the execution environment of Godot itself, a native AArch64/ARM64 build of Nim is required, and that choosenim installs a x86_64 build emulated via Rosetta.
 
-* [godotengine/godot](https://github.com/godotengine/godot) 4.3
- 
-  It is possible to support lower strictly by manual installation (by changing gdextgen to the corresponding version content).
+* [godotengine/godot](https://github.com/godotengine/godot) 4.1.0 or higher
   
-* [godot-nim/gdextgen](https://github.com/godot-nim/gdextgen) latest
+* [godot-nim/gdextgen](https://github.com/godot-nim/gdextgen)
 
-#### Windows
-
-* [Build Tools for Visual Studio 2022][4]
-
-  It must be compiled using MSVC in order to be loaded as a dll in Godot.
-
-  Please install Build Tools for Visual Studio 2022 from here: https://aka.ms/vs/17/release/vs_BuildTools.exe.
-  Be sure that [Desktop development with C++] is checked.
-
-  Then next, add the path to cl to the PATH variable.
-  The path will be probably that: `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.36.32532\bin\HostX64\x64`
+  Choose a branch that has same name of your godot version.
 
 [1]: https://github.com/godot-nim/demo
 [2]: https://github.com/godot-nim/gdext-nim/wiki
 [3]: https://github.com/godot-nim/gdext-nim/wiki/gdextwiz
-[4]: https://visualstudio.microsoft.com/downloads/
