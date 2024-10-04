@@ -9,18 +9,6 @@ This file is the entry point for GDExtension. Specifies the classes to be regist
 
 # Command descriptions
 
-## gdextwiz install
-
-Shorthands for `nimble install https://github.com/godot-nim/gdextgen`
-
-## gdextwiz uninstall
-
-Shorthands for `nimble uninstall gdext gdextgen`
-
-## gdextwiz upgrade
-
-Shorthands for `gdextwiz uninstall; gdextwiz install`
-
 ## gdextwiz new-extension
 
 Generate GDExtension project template.   
