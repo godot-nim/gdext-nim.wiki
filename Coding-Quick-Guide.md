@@ -1,7 +1,6 @@
-# Coding Quick Guide
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
 
-## Your Node Class
+# Your Node Class
 You can't attach a nim-script to a node - you have to create and register classes (like with `class_name`) using a nim `type`. You'll then be able to add it to your scene like the builtin nodes. Add your class-level variables to the type. Use the pragma `gdexport` to make them accessible in the inspector.
 ```nim
 type MyClass* = ptr object of Node3D
@@ -25,7 +24,7 @@ method process(self :MyClass, delta :float) {.gdsync.} =
     # the following code will not run in the editor
 ```
 
-## Using nodes and Godot types and routines
+# Using nodes and Godot types and routines
 Builtin global functions have the same names. Types like **Vector3** etc do not need to be imported and work like in GDScript, but the constructor is lower case and names are technically Capitalized instead of UPPERCASE - nim of course allows uppercase anyway.
 ```nim
 self.position = vector3(0, 0, 0) + Vector3.Down + Vector3.DOWN
@@ -44,7 +43,7 @@ self.add_child(node)
 ```
 Builtin enums are slightly different, for instance `Mesh_PrimitiveType.primitiveTriangles` instead of `Mesh.PRIMITIVE_TRIANGLES`. Look for them in `gdext/gen/globalenums.nim` and `gdext/gen/localenums.nim`.
 
-## Object or RefCounted
+# Object or RefCounted
 Nodes, and some other things, ultimately inherit from `Object` and their types are simple. Others inherit from `RefCounted` which means they're encapsulated with _GdRef_. If you need access to the plain datatype without _GdRef_ they can be dereferenced with `[]`.
 ```nim
 let mi :MeshInstance = instantiate MeshInstance # Object type
@@ -55,7 +54,7 @@ let m :GdRef[ArrayMesh] = st[].commit()
 mi.mesh = m as GdRef[Mesh] # Casting to super type
 ```
 
-## Signals
+# Signals
 Signals can be identified using string names and so can the functions that connect to them. You'll then need to use the `name` pragma to give the called function its string name.
 ```nim
 method ready(self :MyClass) {.gdsync.} =
