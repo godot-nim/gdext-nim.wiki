@@ -1,3 +1,5 @@
+**Authors:** [xix xeaon](https://github.com/xix-xeaon)
+
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
 
 # Your Node Class
