@@ -57,11 +57,20 @@ mi.mesh = m as GdRef[Mesh] # Casting to super type
 ```
 
 # Signals
-Signals can be identified using string names and so can the functions that connect to them. You'll then need to use the `name` pragma to give the called function its string name.
+Signals are identified using string names and so are the functions that connect to them. You'll then need to use the `name` pragma to give the called function its string name. The _function_ string name can be any pattern.
 ```nim
 method ready(self :MyClass) {.gdsync.} =
     discard self.connect("visibility_changed", self.callable("_on_visibility_changed"))
 
 proc on_visibility_changed(self :MyClass) {.gdsync, name: "_on_visibility_changed".} =
     print $self, " visibility: ", self.visible
+```
+To create your own signals, define a routine _signature_ (no body) and add the pragma `signal`. It must have the return type `Error`.
+```nim
+proc game_over*(self :MyClass, score :int) :Error {.gdsync, signal.}
+```
+You can now activate (emit) the signal by simply calling the routine.
+```nim
+discard self.connect("game_over", self.callable("_on_game_over"))
+discard self.game_over(234)
 ```
