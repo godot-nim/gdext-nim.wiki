@@ -14,7 +14,7 @@ You can reference the datatypes of all Godot classes as long as you've imported 
 ```nim
 import gdext/classes / [gdNode3D]
 ```
-For your class you'll mostly want to create routines which take as their first argument the type of your class. The `gdsync` pragma allows hotreloading. If you're overloading a routine then it needs to be a `method` and **not** start with _.
+For your class you'll mostly want to create routines which take as their first argument the type of your class. If you're overloading a routine then it needs to be a `method` and **not** start with _. The `gdsync` pragma is required.
 ```nim
 method ready(self :MyClass) {.gdsync.} = discard
 proc do_thing(self :MyClass) {.gdsync.} = discard
@@ -51,7 +51,7 @@ Nodes, and some other things, ultimately inherit from `Object` and their types a
 let mi :MeshInstance = instantiate MeshInstance # Object type
 let st :GdRef[SurfaceTool] = instantiate SurfaceTool # RefCounted type
 st[].begin(primitiveTriangles) # st needs dereferencing
-# [...]
+# ...
 let m :GdRef[ArrayMesh] = st[].commit()
 mi.mesh = m as GdRef[Mesh] # Casting to super type
 ```
@@ -73,4 +73,12 @@ You can now activate (emit) the signal by simply calling the routine.
 ```nim
 discard self.connect("game_over", self.callable("_on_game_over"))
 discard self.game_over(234)
+```
+
+# Hot Reloading
+In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
+```ini
+[configuration]
+; ...
+reloadable = true
 ```
