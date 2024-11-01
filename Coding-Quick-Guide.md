@@ -55,6 +55,12 @@ st[].begin(primitiveTriangles) # st needs dereferencing
 let m :GdRef[ArrayMesh] = st[].commit()
 mi.mesh = m as GdRef[Mesh] # Casting to super type
 ```
+An other example is the method `input` which takes the _RefCounted_ `InputEvent` as **event**. The type needs to be encapsulated and the variable needs to be dereferenced. Also, don't forget to import the actual class `gdInputEvent` to access its methods and properties.
+```nim
+method input(self :MyClass, event :GdRef[InputEvent]) {.gdsync.} =
+    if event[].is_action_pressed("move_forward"):
+        # ...
+```
 
 # Signals
 Signals are identified using string names and so are the functions that connect to them. You'll then need to use the `name` pragma to give the called function its string name. The _function_ string name can be any pattern.
