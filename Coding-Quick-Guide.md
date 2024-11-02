@@ -81,6 +81,29 @@ discard self.connect("game_over", self.callable("_on_game_over"))
 discard self.game_over(234)
 ```
 
+# Getters and Setters
+You add the property as a field on your type, but you don't use the `gdexport` pragma. Instead, use the template with the same name to register the routines after. You have to define both a getter and a setter. Do note the comma `,`.
+```nim
+type WorldMakerNode* = ptr object of Node3D
+    active :bool
+
+gdexport "active",
+    proc (self :MyClass) :bool = self.active,
+    proc (self :MyClass, val :bool) = self.active = val
+```
+For larger routines it may be preferable to define the routines separately and then register them. In this case remember to use the `gdsync` pragma.
+```nim
+proc get_active(self :MyClass) :bool {.gdsync.} =
+    # ...
+    self.active
+
+proc set_active(self :MyClass, val :bool) {.gdsync.} =
+    # ...
+    self.active = val
+
+gdexport "active", get_active, set_active
+```
+
 # Hot Reloading
 In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
 ```ini
