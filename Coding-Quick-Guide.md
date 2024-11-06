@@ -1,4 +1,4 @@
-**Authors:** [xix xeaon](https://github.com/xix-xeaon)
+**Authors:** [xix xeaon](https://github.com/xix-xeaon), [la.panon.](https://github.com/panno8M)
 
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
 
@@ -60,6 +60,28 @@ An other example is the method `input` which takes the _RefCounted_ `InputEvent`
 method input(self :MyClass, event :GdRef[InputEvent]) {.gdsync.} =
     if event[].is_action_pressed("move_forward"):
         # ...
+```
+
+# Life of Object
+
+Any class that extends `Object` (even those defined by you) can be instantiated using `instantiate`. Do not use the constructor that Nim provides by default, as it cannot request the engine to create the actual class.
+
+```nim
+type MyNode = ptr object of Node
+
+var obj: Object = instantiate Object
+var refcounted: GdRef[RefCounted] = instantiate RefCounted
+var mynode: MyNode = instantiate(MyNode, "My Node")
+```
+
+`Object` types are not garbage-collected. If the following conditions are not met, release them manually using `destroy`:
+
+* The target is a derived class of `RefCounted`
+* Already calling `Node.addNode`, etc. and letting the engine manage the object
+
+```nim
+destroy obj
+destroy mynode
 ```
 
 # Signals
