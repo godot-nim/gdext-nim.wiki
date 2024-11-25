@@ -126,6 +126,27 @@ proc set_active(self :MyClass, val :bool) {.gdsync.} =
 gdexport "active", get_active, set_active
 ```
 
+# Variant
+
+In gdext, Variants can be created using the `variant()` constructor.
+
+```nim
+var key = variant "key"
+var dict = variant dictionary()
+```
+
+`variant()` can be used for the following types:
+
+* Built-in types defined by Godot such as Int, Float, Vector2, String, Dictionary and Object
+* Primitive types commonly used in nim, such as int32, string, and enum
+
+To retrieve a value from a Variant, use `Variant.get(typedesc)`.
+
+```nim
+dict.get(Dictionary)[key] = 1
+assert dict["key"].get(int) == 1
+```
+
 # Hot Reloading
 In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
 ```ini
