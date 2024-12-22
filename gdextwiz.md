@@ -29,8 +29,8 @@ A command to search a project.godot from current dir to '/' and exec `godot --ed
 
 ## gdextwiz run
 
-Same as `gdextwiz build && godot`
+Same as `gdextwiz build && godot`; however if `.godot/` is missing, run-editor will be executed instead.
 
 ## gdextwiz run-editor
 
-Same as `gdextwiz build && gdextwiz editor`
+Same as `gdextwiz build && gdextwiz editor`.
