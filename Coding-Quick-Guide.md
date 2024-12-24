@@ -147,6 +147,14 @@ dict.get(Dictionary)[key] = 1
 assert dict["key"].get(int) == 1
 ```
 
+# Loading Resources
+
+In GDScript, we could use `preload` or `load` to load a resource.　However, the GDExtension libraries, including gdext-nim, do not available these methods; ResourcePreloader and ResourceLoader classes are used instead to.
+
+To see how to use those, please refer to the official documentation:
+* https://docs.godotengine.org/en/stable/classes/class_resourcepreloader.html
+* https://docs.godotengine.org/en/stable/classes/class_resourceloader.html
+
 # Hot Reloading
 In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
 ```ini
