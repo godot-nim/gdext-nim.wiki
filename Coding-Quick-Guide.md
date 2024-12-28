@@ -126,6 +126,71 @@ proc set_active(self :MyClass, val :bool) {.gdsync.} =
 gdexport "active", get_active, set_active
 ```
 
+# Virtual methods
+
+New virtual function definitions are supported starting with 0.4.0.
+The following operations are **not** supported:
+
+* Calling virtual functions defined in Nim from GDScript without overriding them in itself
+
+Register the base method with Godot by marking the method with the {.gdsync, base.} pragma.
+Default behavior can be set for virtual functions.
+
+```nim
+# gdvirtualnode01.nim
+import gdext 
+
+type VirtualNode01* = ptr object of Node 
+
+method virtualMethod*(self: VirtualNode01; str: string): string {.gdsync, base.} = 
+  "virtualMethod of VirtualNode01 is called " & str 
+```
+
+Override as well as engine built-in methods such as ready.
+
+```nim
+# gdvirtualnode02.nim
+import gdext
+import gdvirtualnode01 
+ 
+type VirtualNode02* = ptr object of VirtualNode01 
+
+method virtualMethod*(self: VirtualNode02; str: string): string {.gdsync.} = 
+  "virtualMethod of VirtualNode02 is called " & str 
+```
+
+The name you define will be published in the GDScript as is. A way to alias this has not yet been implemented.
+
+```gdscript
+# inherited_node01.gd
+extends VirtualNode01 
+
+func virtualMethod(str: String) -> String: 
+  return "virtualMethod of InheritedNode01 is called " + str 
+```
+
+```gdscript
+# inherited_node02.gd
+extends VirtualNode02
+
+func virtualMethod(str: String) -> String: 
+  return "virtualMethod of InheritedNode02 is called " + str 
+```
+
+Virtual function calls can be made in the same way as in the Nim standard.
+If overridden, the process is executed; otherwise, the default process is executed.
+
+```nim
+assert (self/"VirtualNode01" as VirtualNode01).virtualMethod("from Nim Source") ==
+  "virtualMethod of VirtualNode01 is called from Nim Source"
+assert (self/"InheritedNode01" as VirtualNode01).virtualMethod("from Nim Source") ==
+  "virtualMethod of InheritedNode01 is called from Nim Source"
+assert (self/"VirtualNode02" as VirtualNode01).virtualMethod("from Nim Source") ==
+  "virtualMethod of VirtualNode02 is called from Nim Source"
+assert (self/"InheritedNode02" as VirtualNode01).virtualMethod("from Nim Source") ==
+  "virtualMethod of InheritedNode02 is called from Nim Source"
+```
+
 # Variant
 
 In gdext, Variants can be created using the `variant()` constructor.
