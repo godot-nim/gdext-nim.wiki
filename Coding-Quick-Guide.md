@@ -104,7 +104,37 @@ discard self.game_over(234)
 ```
 
 # Getters and Setters
-You add the property as a field on your type, but you don't use the `gdexport` pragma. Instead, use the template with the same name to register the routines after. You have to define both a getter and a setter. Do note the comma `,`.
+
+There are 3 ways (levels) to export a property.
+* `{.gdexport.}`
+* `gdexport(Class.property)`
+* `gdexport("name", getter, setter)`
+
+## `{.gdexport.}`
+
+In most cases, this syntax is sufficient. When defining types, simply export (with `*`) the properties you wish to expose and mark them with the {.gdexport.} pragma.
+
+```nim
+type WorldMakerNode* = ptr object of Node3D
+    active* {.gdexport.} :bool
+```
+
+Again, remember `*`. 
+
+## `gdexport(Class.property)`
+
+It is not much different from the pragma version, but allows hacks such as publishing only to gdscript without publishing to other nim modules (By omitting `*`).
+
+```nim
+type WorldMakerNode* = ptr object of Node3D
+    active :bool
+gdexport WorldMakerNode.active
+```
+
+## `gdexport("name", getter, setter)`
+
+This is the lowest-level definition method; use it when you want to customize the behavior of a getter and a setter. You have to define both of them. Do note the comma `,`.
+
 ```nim
 type WorldMakerNode* = ptr object of Node3D
     active :bool
@@ -113,7 +143,9 @@ gdexport "active",
     proc (self :MyClass) :bool = self.active,
     proc (self :MyClass, val :bool) = self.active = val
 ```
+
 For larger routines it may be preferable to define the routines separately and then register them. In this case remember to use the `gdsync` pragma.
+
 ```nim
 proc get_active(self :MyClass) :bool {.gdsync.} =
     # ...
@@ -125,6 +157,15 @@ proc set_active(self :MyClass, val :bool) {.gdsync.} =
 
 gdexport "active", get_active, set_active
 ```
+
+# Customize property appearances
+
+The previous section covered only `gdexport`, but like GDScript's `@export` syntax, there are variants of `gdexport`. (gdexport_custom, gdexport_file, etc.)
+These variants are available at all three levels presented above.
+
+See also:
+
+* [GDScript exported properties](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html)
 
 # Virtual methods
 
