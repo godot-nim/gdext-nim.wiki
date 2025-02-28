@@ -355,6 +355,10 @@ To see how to use those, please refer to the official documentation:
 * https://docs.godotengine.org/en/stable/classes/class_resourcepreloader.html
 * https://docs.godotengine.org/en/stable/classes/class_resourceloader.html
 
+# Access String elements / What is Rune?
+
+The elements of a String are of type Rune, not of type char. This is a data type defined in std/unicode and must be imported manually as gdext does not export this module.
+
 # Hot Reloading
 In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
 ```ini
