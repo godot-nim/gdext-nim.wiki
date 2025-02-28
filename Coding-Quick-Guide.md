@@ -1,3 +1,4 @@
+**Version**: 0.5.0  
 **Authors:** [xix xeaon](https://github.com/xix-xeaon), [la.panon.](https://github.com/panno8M)
 
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
@@ -103,14 +104,16 @@ discard self.connect("game_over", self.callable("_on_game_over"))
 discard self.game_over(234)
 ```
 
-# Getters and Setters
+# Properties
+
+## Export properties
 
 There are 3 ways (levels) to export a property.
 * `{.gdexport.}`
 * `gdexport(Class.property)`
 * `gdexport("name", getter, setter)`
 
-## `{.gdexport.}`
+### `{.gdexport.}`
 
 In most cases, this syntax is sufficient. When defining types, simply export (with `*`) the properties you wish to expose and mark them with the {.gdexport.} pragma.
 
@@ -121,7 +124,7 @@ type WorldMakerNode* = ptr object of Node3D
 
 Again, remember `*`. 
 
-## `gdexport(Class.property)`
+### `gdexport(Class.property)`
 
 It is not much different from the pragma version, but allows hacks such as publishing only to gdscript without publishing to other nim modules (By omitting `*`).
 
@@ -131,7 +134,7 @@ type WorldMakerNode* = ptr object of Node3D
 gdexport WorldMakerNode.active
 ```
 
-## `gdexport("name", getter, setter)`
+### `gdexport("name", getter, setter)`
 
 This is the lowest-level definition method; use it when you want to customize the behavior of a getter and a setter. You have to define both of them. Do note the comma `,`.
 
@@ -158,10 +161,31 @@ proc set_active(self :MyClass, val :bool) {.gdsync.} =
 gdexport "active", get_active, set_active
 ```
 
-# Customize property appearances
+## Customize property appearances
 
-The previous section covered only `gdexport`, but like GDScript's `@export` syntax, there are variants of `gdexport`. (gdexport_custom, gdexport_file, etc.)
-These variants are available at all three levels presented above.
+Additional Appearance objects can be passed to gdexport; Appearance has several constructors, each corresponding to @export_XXX in GDScript.
+
+For example, to represent
+
+```gdscript
+@export_range(0, 100, 5) var x: int
+``` 
+in gdext, do below:
+
+```nim
+type TestNode* {.gdsync.} = ptr object of Node
+  property* {.gdexport: Appearance.range(0, 100, 5).}: int
+
+```
+```nim
+type TestNode* {.gdsync.} = ptr object of Node
+  property* : int
+
+gdexport "property",
+  proc(self: TestNode): int = self.property,
+  proc(self: TestNode; value: int) = self.property = value,
+  Appearance.range(0, 100, 5)
+```
 
 See also:
 
