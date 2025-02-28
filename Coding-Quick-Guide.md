@@ -63,6 +63,31 @@ see [Virtual methods](#virtual-methods)
 proc myMethod (self: MyNode) {.gdsync, base.} = printerr "Override please!"
 ```
 
+# Available types
+
+There are restrictions on the types that can be used for properties and function arguments and return values. The available types are listed below:
+
+* **Godot built-in types**
+  * String, Quaternion, Callable, Variant, TypedArray, PackedArray, etc.
+  * Vector2, Vector3, etc.
+
+    Note: Since these vector types are actually nim arrays, 2~4 element int/float32 arrays are also available.
+* **Godot classes**
+  * Object, RefCounted, Node, etc.
+* **GdRef[RefCounted]**
+
+  Note: Objects inheriting from RefCounted are not used as is, but are wrapped in a special ref type called GdRef.
+* Basic nim types
+  * **SomeNumber**
+  * **enum**, **set[enum]**
+
+    Note: enum is treated as just an int by Godot. It is recommended to use [`bind`](#enums-and-bitfields) macro together.
+  * **string**
+  * **range[SomeInteger]**
+* **Extension classes**
+
+  Note: A ptr object that inherits from the godot or extension class and is registered with the engine using `{.gdsync.}` or `register`.
+
 # Using nodes and Godot types and routines
 Builtin global functions have the same names. Types like **Vector3** etc do not need to be imported and work like in GDScript, but the constructor is lower case and names are technically Capitalized instead of UPPERCASE - nim of course allows uppercase anyway.
 ```nim
