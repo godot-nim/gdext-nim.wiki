@@ -4,9 +4,9 @@
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
 
 # Your Node Class
-You can't attach a nim-script to a node - you have to create and register classes (like with `class_name`) using a nim `type`. You'll then be able to add it to your scene like the builtin nodes. Add your class-level variables to the type. Use the pragma `gdexport` to make them accessible in the inspector.
+You can't attach a nim-script to a node - you have to create and register classes (like with `class_name`) using a nim `type`. You'll then be able to add it to your scene like the builtin nodes. Add your class-level variables to the type. Use the pragma [`{.gdexport.}`](#gdexport) to make them accessible in the inspector.
 ```nim
-type MyClass* = ptr object of Node3D
+type MyClass* {.gdsync.} = ptr object of Node3D
     score :int = 0
     mob_scene* {.gdexport.} :GdRef[PackedScene]
     player* {.gdexport.} :Node3D
