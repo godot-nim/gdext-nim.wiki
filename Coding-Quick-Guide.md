@@ -27,6 +27,42 @@ method process(self :MyClass, delta :float) {.gdsync.} =
     # the following code will not run in the editor
 ```
 
+# The `{.gdsync.}` pragma
+
+You have probably been confused by the strange {.gdsync.} pragmas that have appeared in various places in the examples so far. Once here, I will summarize the role of this strange pragma and where it can be used.
+
+The role of the {.gdsync.} pragma, as can be inferred from its name, is to communicate and synchronize the data to which the pragma is attached to the engine. Attaching this pragma makes it visible to scripts or be called as a callback, and so on.
+
+The {.gdsync.} pragma can be attached to the following places:
+
+## Class definition
+Expose the class to the engine so it can be treated like a built-in class like Node or Resource.
+
+```nim
+type MyNode {.gdsync.} = ptr object of Node
+```
+
+## Procedure definition / Method overriding
+
+```nim
+proc myProc (self: MyNode) {.gdsync.} = print "Hello, GDExtension! from myProc"
+method ready (self: MyNode) {.gdsync.} = print "Hello, GDExtension! from ready"
+```
+
+## Signal definition
+see [Signals](#signals)
+
+```nim
+proc mySignal (self: MyNode): Error {.gdsync, signal.}
+```
+
+## Virtual method definition
+see [Virtual methods](#virtual-methods)
+
+```nim
+proc myMethod (self: MyNode) {.gdsync, base.} = printerr "Override please!"
+```
+
 # Using nodes and Godot types and routines
 Builtin global functions have the same names. Types like **Vector3** etc do not need to be imported and work like in GDScript, but the constructor is lower case and names are technically Capitalized instead of UPPERCASE - nim of course allows uppercase anyway.
 ```nim
@@ -255,6 +291,40 @@ assert (self/"VirtualNode02" as VirtualNode01).virtualMethod("from Nim Source") 
 assert (self/"InheritedNode02" as VirtualNode01).virtualMethod("from Nim Source") ==
   "virtualMethod of InheritedNode02 is called from Nim Source"
 ```
+
+# Enums and Bitfields
+
+The `bind` macro can be used to bind enums to a class and tell the engine that enums exist. Bound enums can be used from scripts in the same way as constants such as Vector2.AXIS_X.
+The `bind` macro behaves differently if you pass an enum or set[enum]: if you pass an enum, the enum is passed to the engine as is; if you pass set[enum], the enum is passed as a bit field.
+
+Example:
+
+```nim
+type
+  TestNode* {.gdsync.} = ptr object of Node
+    testEnum* {.gdexport.}: TestEnum
+    testFlags* {.gdexport.}: set[TestFlags] = {TestFlagA}
+
+  TestEnum* = enum # Values in Editor:
+    TestEnumA      # TestNode.TestEnumA = 0
+    TestEnumB = 2  # TestNode.TestEnumB = 2
+    TestEnumC      # TestNode.TestEnumC = 3
+  TestFlags* = enum # Values in Editor:
+    TestFlagA       # TestNode.TestFlagA = 1
+    TestFlagB = 2   # TestNode.TestFlagB = 4
+    TestFlagC       # TestNode.TestFlagC = 8
+TestNode.bind TestEnum # => exports TestEnum as TestNode.TestEnum (enum)
+TestNode.bind set[TestFlags] # => exports TestFlags as TestNode.TestFlags (flags)
+```
+
+This will result in the following two values being equal:
+```gdscript
+TestNode.TestFlagA | TestNode.TestFlagC # gdscript
+```
+```nim
+{TestFlagA, TestFlagC} # nim
+```
+To summarize briefly, if you want to use the defined enum as a set[enum] for properties, arguments, etc., bind it as set[enum].
 
 # Variant
 
