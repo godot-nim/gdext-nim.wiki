@@ -27,6 +27,19 @@ method process(self :MyClass, delta :float) {.gdsync.} =
     # the following code will not run in the editor
 ```
 
+# Special `onInit` method
+
+Nim does not have a constructor mechanism. There are only functions that return new objects, such as newSeq().
+
+This is not compatible with Godot, so gdext provides a special `onInit` method. This is the equivalent of `_init` in GDScript.
+
+It is rarely used because Node derived classes have a ready method, but if you have a process that you want to execute before it is added to the scene tree, or if ready is not available for Resource types, etc., you should use `onInit` instead.
+
+```nim
+
+method onInit(self: MyClass) = print "Hello GDExtension from onInit!"
+```
+
 # The `{.gdsync.}` pragma
 
 You have probably been confused by the strange {.gdsync.} pragmas that have appeared in various places in the examples so far. Once here, I will summarize the role of this strange pragma and where it can be used.
