@@ -397,7 +397,28 @@ To see how to use those, please refer to the official documentation:
 
 The elements of a String are of type Rune, not of type char. This is a data type defined in std/unicode and must be imported manually as gdext does not export this module.
 
+# Output text - `print`? `echo`?
+
+There are a total of four print functions in gdext, provided by Nim and Godot respectively.
+
+Nim:
+* `echo`
+
+Godot:
+* `print`
+* `printerr`
+* `print_rich`
+
+The `echo` outputs characters to only the console, and all others to both the editor's Output window and the console.
+Like `echo`, the `print` series works well by simply arranging the contents to be output.
+
+```nim
+let result = variant(3)
+print 1, " + ", 2, " = ", result
+```
+
 # Hot Reloading
+
 In order to enable hot reloading in the Godot Editor you have to set `reloadable` to `true` in your _.gdextension_ file under the `configuration` section. It will reload when the editor gains focus again **after** your extension is compiled.
 ```ini
 [configuration]
