@@ -27,17 +27,24 @@ method process(self :MyClass, delta :float) {.gdsync.} =
     # the following code will not run in the editor
 ```
 
-# Special `onInit` method
+# Special `onInit`, `onDestroy` method
 
-Nim does not have a constructor mechanism. There are only functions that return new objects, such as newSeq().
-
-This is not compatible with Godot, so gdext provides a special `onInit` method. This is the equivalent of `_init` in GDScript.
-
-It is rarely used because Node derived classes have a ready method, but if you have a process that you want to execute before it is added to the scene tree, or if ready is not available for Resource types, etc., you should use `onInit` instead.
+Since Nim does not have a standard constructor or destructor mechanism, gdext-nim adds new onInit and onDestroy methods.
+These methods are often needed to initialize and release arguments.
 
 ```nim
+type MyNode* {.gdsync.} = ptr object of Node
+  values* {.gdexport.}: TypedArray[Int]
+  timer: Timer
 
-method onInit(self: MyClass) = print "Hello GDExtension from onInit!"
+method onInit(self: MyNode) =
+  self.values = typedArray[Int](10)
+  for i in 0..<self.values.len:
+    self.values[i] = i * 10
+  self.timer = instantiate Timer
+
+method onDestroy(self: MyNode) =
+  destroy self.timer
 ```
 
 # The `{.gdsync.}` pragma
