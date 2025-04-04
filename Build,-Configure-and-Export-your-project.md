@@ -120,12 +120,13 @@ of web:
 ### Step by step
 
 1. Install emscripten following the [guide](https://emscripten.org/docs/getting_started/downloads.html)
-2. Set up export templates following [exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html#exporting-projects)
-3. Check [Extensions Support] and [Thread Support] on
+2. Set up export templates following [exporting projects]
+(https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html#exporting-projects)
+3.  Build your extension: `gdextwiz build -d:platform=web` 
+4. Check [Extensions Support] and [Thread Support] on
    ![image](https://github.com/user-attachments/assets/249d0807-cb48-4793-bb8b-1a1c9cf357d1)
-4. Start HTTP server
+5. Start HTTP server and have fun!
    ![Peek 2025-04-04 15-30](https://github.com/user-attachments/assets/da8d8ef0-ca97-41fd-b852-38b14a920e97)
-
 
 [1]: https://github.com/godot-nim/gdext-nim/wiki/gdextwiz.html
 [2]: https://emscripten.org
