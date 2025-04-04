@@ -504,3 +504,32 @@ If both {.description.} and ## description is provided,
   ## Though if you do `nim doc`, of course this part will placed on documentation.
   "doctest"
 ```
+
+# BuildSettings in your extension
+
+related to [Build, Configure and Export your project](https://github.com/godot-nim/gdext-nim/wiki/Build,-Configure-and-Export-your-project)
+
+Platforms, targets, and architectures put in config.nims can be referenced from within the extension. This can be used, for example, to skip checks during release builds or to restrict property values during editor builds.
+
+```nim
+import gdext
+type MyNode* {.gdsync.} = ptr object of Node
+  range_property: int
+  array_property: Array
+
+proc get_range_property(self: MyNode): int {.gdsync.} = self.range_property
+proc set_range_property(self: MyNode; value: int) {.gdsync.} =
+  case BuildSettings.target
+  of release:
+    self.range_property = value
+  of debug:
+    if value notin 0..10:
+      printerr "the value ", value, " is not in [0, 10]!"
+    self.range_property = value.clamp(0, 10)
+  of editor:
+    self.range_property = value.clamp(0, 10)
+  
+gdexport "range_property",
+  get_range_property,
+  set_range_property
+```
