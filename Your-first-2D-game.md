@@ -23,8 +23,8 @@ A complete version of this project can be found here:
 
 # Contents
 
-* [Setting up the project](Setting-up-the-project)
-* [Coding the player](Coding-the-player)
-* [Creating the enemy](Creating-the-enemy)
-* [The main game scene](The-main-game-scene)
-* [Heads up display](Heads-up-display)
+* [Setting up the project](01.Setting-up-the-project)
+* [Coding the player](02.Coding-the-player)
+* [Creating the enemy](03.Creating-the-enemy)
+* [The main game scene](04.The-main-game-scene)
+* [Heads up display](05.Heads-up-display)
