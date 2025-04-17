@@ -94,7 +94,7 @@ Nevertheless, the integration between gdext-nim and Godot Editor is not perfect.
 <table width="100%">
   <td align="right">
 
-  [Next: Coding the player &raquo;](02.Coding-the-player.md)
+  [Next: Coding the player &raquo;](Coding-the-player)
   </td>
 </table>
 
