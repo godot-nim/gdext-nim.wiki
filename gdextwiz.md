@@ -1,6 +1,6 @@
 # 📘 gdextwiz Manual
 
-> **Note:**  
+> [!NOTE]
 > This document may not reflect the latest version of `gdextwiz`.  
 > For the most accurate and up-to-date information, please run:
 >
