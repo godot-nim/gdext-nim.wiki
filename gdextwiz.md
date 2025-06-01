@@ -1,36 +1,76 @@
-This content may differ from the most recent version.
-Please refer to the gdextwiz help message for more accurate documentation.
+# 📘 gdextwiz Manual
 
-# Term descriptions
+> **Note:**  
+> This document may not reflect the latest version of `gdextwiz`.  
+> For the most accurate and up-to-date information, please run:
+>
+> ```bash
+> gdextwiz --help
+> ```
 
-## bootstrap.nim
+---
 
-This file is the entry point for GDExtension. Specifies the classes to be registered with the engine, and building it generates the dynamic library that is the body of GDExtension.
+## 🔖 Term: `bootstrap.nim`
 
-# Command descriptions
+The `bootstrap.nim` file serves as the entry point for your GDExtension module.  
+It defines which classes should be registered with the engine.  
+Compiling this file produces the dynamic library that implements your GDExtension logic.
 
-## gdextwiz new-extension
+---
 
-Generate GDExtension project template.   
-If you understand how the GDExtension works and know what options you need to tell the nim compiler to do so, there is no need to use it.
+## 🔧 Command Reference
 
-## gdextwiz build
+### `gdextwiz new-extension`
 
-A command to compile a bootstrap.nim found by traversing upward from the current directory.  
- If project.godot is found instead of bootstrap.nim, build-all is called.
+Generates a template for a new GDExtension project.
 
-## gdextwiz build-all
+This command is mainly intended for beginners or quick prototyping.  
+If you're already familiar with GDExtension and the necessary compiler options, you may not need to use this command.
 
-A command to search a project.godot from current dir to '/' and compile all bootstrap.nim under it.
+---
 
-## gdextwiz editor
+### `gdextwiz build`
 
-A command to search a project.godot from current dir to '/' and exec `godot --editor`.
+Searches upward from the current directory to find the nearest `bootstrap.nim` and compiles it.
 
-## gdextwiz run
+If a `project.godot` file is found before `bootstrap.nim`, this command automatically delegates to `build-all`.
 
-Same as `gdextwiz build && godot`; however if `.godot/` is missing, run-editor will be executed instead.
+---
 
-## gdextwiz run-editor
+### `gdextwiz build-all`
 
-Same as `gdextwiz build && gdextwiz editor`.
+Searches upward from the current directory for a `project.godot` file, then finds and builds all `bootstrap.nim` files under that project root.
+
+This is useful for projects with multiple extensions.
+
+---
+
+### `gdextwiz editor`
+
+Searches upward for a `project.godot` file and launches the Godot editor using:
+
+```bash
+godot --editor
+```
+
+---
+
+### `gdextwiz run`
+
+Equivalent to:
+
+```bash
+gdextwiz build && godot
+```
+
+However, if the .godot/ directory is missing, it falls back to run-editor.
+
+---
+
+### `gdextwiz run-editor`
+
+Equivalent to:
+
+```bash
+gdextwiz build && gdextwiz editor
+```
