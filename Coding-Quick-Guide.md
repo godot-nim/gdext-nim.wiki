@@ -38,7 +38,7 @@ type MyNode* {.gdsync.} = ptr object of Node
   timer: Timer
 
 method onInit(self: MyNode) =
-  self.values = typedArray[Int](10)
+  self.values = newTypedArray[Int](10)
   for i in 0..<self.values.len:
     self.values[i] = i * 10
   self.timer = instantiate Timer
