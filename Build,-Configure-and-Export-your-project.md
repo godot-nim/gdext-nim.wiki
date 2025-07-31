@@ -25,7 +25,7 @@ $ gdextwiz build PROJECT # to build for your system
 $ gdextwiz run PROJECT # to build and execute project
 ```
 ```console
-$ gdextwiz build -d:platform=web -d:target=release # to make a release build for web platform
+$ gdextwiz build -d:platform=web -d:target=release PROJECT # to make a release build for web platform
 ```
 
 see also: [gdextwiz][1]
