@@ -145,12 +145,12 @@ method input(self :MyClass, event :GdRef[InputEvent]) {.gdsync.} =
 ```
 
 Due to implementation constraints, when defining member functions for `RefCounted` objects, the first parameter must be of type `T: RefCounted`, not `GdRef[T: RefCounted]`.
-In such cases, if you need to obtain the original `GdRef[T: RefCounted]`, you can use the `toGdRef` function.
+In such cases, if you need to obtain the original `GdRef[T: RefCounted]`, you can use the `as` operator.
 
 ```nim
 var queue: seq[gdref A]
 proc doSomething*(self: A) {.gdsync.} =
-  queue.add self.toGdRef
+  queue.add self as gdref A
 ```
 
 # Life of Object
