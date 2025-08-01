@@ -144,6 +144,15 @@ method input(self :MyClass, event :GdRef[InputEvent]) {.gdsync.} =
         # ...
 ```
 
+Due to implementation constraints, when defining member functions for `RefCounted` objects, the first parameter must be of type `T: RefCounted`, not `GdRef[T: RefCounted]`.
+In such cases, if you need to obtain the original `GdRef[T: RefCounted]`, you can use the `toGdRef` function.
+
+```nim
+var queue: seq[gdref A]
+proc doSomething*(self: A) {.gdsync.} =
+  queue.add self.toGdRef
+```
+
 # Life of Object
 
 Any class that extends `Object` (even those defined by you) can be instantiated using `instantiate`. Do not use the constructor that Nim provides by default, as it cannot request the engine to create the actual class.
