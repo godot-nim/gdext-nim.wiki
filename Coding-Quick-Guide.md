@@ -1,4 +1,4 @@
-**Version**: 0.7.0  
+**Version**: 0.13.0  
 **Authors:** [xix xeaon](https://github.com/xix-xeaon), [la.panon.](https://github.com/panno8M)
 
 You've got **gdext** for nim installed, and you've copied the [quick_template demo](https://github.com/godot-nim/demo/tree/main/quick_template/nim). Now you need to understand the differences between how Godot/GDScript works normally, and how it works in nim using **gdext**.
